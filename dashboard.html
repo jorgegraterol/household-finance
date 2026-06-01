@@ -225,12 +225,11 @@ body.dark .clr-neg { color: #EF9A9A; }
 
 <div id='tab-overview' class='tab-panel active'>
   <div class='kpi-row'>
-    <div class='kpi-card inc'><div class='kpi-lbl'>Income (current month)</div><div class='kpi-val' id='ki'>&#8212;</div><div class='kpi-sub' id='ki-s'></div></div>
-    <div class='kpi-card exp'><div class='kpi-lbl'>Expenses (current month)</div><div class='kpi-val' id='ke'>&#8212;</div><div class='kpi-sub' id='ke-s'></div></div>
-    <div class='kpi-card sav'><div class='kpi-lbl'>Savings Rate</div><div class='kpi-val' id='ks'>&#8212;</div><div class='kpi-sub' id='ks-s'></div></div>
+    <div class='kpi-card inc'><div class='kpi-lbl'>Total Income</div><div class='kpi-val' id='ki'>&#8212;</div><div class='kpi-sub' id='ki-s'></div></div>
+    <div class='kpi-card exp'><div class='kpi-lbl'>Total Expenses</div><div class='kpi-val' id='ke'>&#8212;</div><div class='kpi-sub' id='ke-s'></div></div>
+    <div class='kpi-card sav'><div class='kpi-lbl'>Free Cash Flow</div><div class='kpi-val' id='ks'>&#8212;</div><div class='kpi-sub' id='ks-s'></div></div>
     <div class='kpi-card nw'><div class='kpi-lbl'>Net Worth</div><div class='kpi-val' id='kn'>&#8212;</div><div class='kpi-sub' id='kn-s'></div></div>
   </div>
-  <div id='ov-budget-kpi-row' class='kpi-row' style='grid-template-columns:repeat(3,1fr);display:none;margin-top:-8px'></div>
   <div class='chart-grid'>
     <div class='card'><div id='c-sav' style='height:320px'></div></div>
     <div class='card'><div id='c-nw-ov' style='height:320px'></div></div>
@@ -238,9 +237,7 @@ body.dark .clr-neg { color: #EF9A9A; }
 </div>
 
 <div id='tab-pnl' class='tab-panel'>
-  <div class='kpi-row' id='pnl-kpi-inc'></div>
-  <div class='kpi-row' id='pnl-kpi-exp'></div>
-  <div class='kpi-row' id='pnl-kpi-net'></div>
+  <div class='kpi-row' id='pnl-kpi-row'></div>
   <div class='card-full' style='margin-bottom:20px;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap'>
     <span style='font-size:.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em'>Budget</span>
     <span id='budget-data-badge' style='font-size:.78rem;color:var(--text-muted);padding:3px 10px;border-radius:99px;background:var(--accent-lt);border:1px solid var(--border)'>No budget loaded</span>
@@ -286,7 +283,6 @@ body.dark .clr-neg { color: #EF9A9A; }
     <div class='card'><div id='c-inc' style='height:400px'></div></div>
     <div class='card'><div id='c-xp' style='height:400px'></div></div>
   </div>
-  <div class='ib-kpi-row' id='inc-kpi-row' style='margin-bottom:20px'></div>
   <div class='card-full' id='inc-budget-table' style='margin-bottom:20px'></div>
   <div class='card-full' id='c-inc-prem'></div>
 </div>
@@ -302,7 +298,6 @@ body.dark .clr-neg { color: #EF9A9A; }
     <div class='card'><div id='c-bud' style='height:400px'></div></div>
     <div class='card'><div id='c-don' style='height:400px'></div></div>
   </div>
-  <div class='ib-kpi-row' id='exp-kpi-row' style='margin-bottom:20px'></div>
   <div class='card-full' id='exp-budget-table' style='margin-bottom:20px'></div>
   <div class='chart-grid' style='margin-bottom:20px'>
     <div class='card'><div id='c-exp-trend' style='height:380px'></div></div>
@@ -381,6 +376,7 @@ body.dark .clr-neg { color: #EF9A9A; }
 </div>
 
 <div id='tab-premises' class='tab-panel'>
+  <div class='ib-kpi-row' id='fx-impact-kpi' style='margin-bottom:20px'></div>
   <div class='chart-grid'>
     <div class='card'><div id='c-rates' style='height:400px'></div></div>
     <div class='card'><div id='c-prem'  style='height:400px'></div></div>
@@ -804,24 +800,47 @@ function aggregateNWByGran(rows, gran) {
   return order.map(k => buckets[k]);
 }
 
-function renderKPIs(fS,fN) {
-  const l  = fS.length ? fS[fS.length-1] : null;
+function renderKPIs(fS, fN) {
+  const f = getF();
+  const rawPeriod = DATA.inc_raw.filter(r => { const m = r[0].slice(0,7); return m >= f.s && m <= f.e; });
+  let totalIncome = 0, vesIncome = 0;
+  rawPeriod.forEach(([date, grp, amount]) => {
+    const meta = INC_META[grp]; if (!meta) return;
+    const rate = getRateForDate(date);
+    const rateVal = meta.rt === 'market' ? rate.mkt_usd : rate.bcv_usd;
+    const usd = meta.cur === 'USD' ? amount : amount / rateVal;
+    totalIncome += usd;
+    if (meta.cur === 'VES') vesIncome += usd;
+  });
+  const totalExpenses = EXPENSE_ACTUALS
+    .filter(r => r.period_month >= f.s && r.period_month <= f.e)
+    .reduce((s, r) => s + (parseFloat(r.usd_amount) || 0), 0);
+  const fcf = totalIncome - totalExpenses;
+  const fcfMargin = totalIncome && totalExpenses ? fcf / totalIncome : null;
   const ln = fN.length ? fN[fN.length-1] : null;
-  const ytdi = fS.reduce((a,r)=>a+r.income,0);
-  const ytde = fS.reduce((a,r)=>a+r.expenses,0);
-  const ytds = fS.reduce((a,r)=>a+r.savings,0);
-  document.getElementById('ki').textContent   = l  ? f$(l.income)   : '—';
-  document.getElementById('ki-s').textContent = 'YTD: '+f$(ytdi);
-  document.getElementById('ke').textContent   = l  ? f$(l.expenses) : '—';
-  document.getElementById('ke-s').textContent = 'YTD: '+f$(ytde);
-  const srEl = document.getElementById('ks');
-  const sr   = l ? l.savings_rate_pct : null;
-  srEl.textContent  = sr!==null ? fp(sr) : '—';
-  srEl.style.color  = sr===null?'': sr>=20?'#2E7D32': sr<0?'#C62828':'#F57F17';
-  document.getElementById('ks-s').textContent = 'YTD savings: '+f$(ytds);
+  const vesSharePct = totalIncome ? Math.round(vesIncome / totalIncome * 100) : null;
+
+  document.getElementById('ki').textContent   = totalIncome ? f$(totalIncome) : '—';
+  document.getElementById('ki-s').textContent = vesSharePct !== null
+    ? 'VES-linked: ' + vesSharePct + '% · Hard USD: ' + (100 - vesSharePct) + '%' : '';
+
+  document.getElementById('ke').textContent   = totalExpenses ? f$(totalExpenses) : '—';
+  document.getElementById('ke-s').textContent = totalExpenses ? 'Period actuals' : 'No expense actuals loaded';
+
+  const fcfEl = document.getElementById('ks');
+  if (totalIncome && totalExpenses) {
+    fcfEl.textContent  = f$(fcf);
+    fcfEl.style.color  = fcf >= 0 ? '#2E7D32' : '#C62828';
+  } else {
+    fcfEl.textContent  = '—';
+    fcfEl.style.color  = '';
+  }
+  document.getElementById('ks-s').textContent = fcfMargin !== null
+    ? 'FCF margin: ' + (fcfMargin * 100).toFixed(1) + '%' : '';
+
   document.getElementById('kn').textContent   = ln ? f$(ln.net_worth) : '—';
   document.getElementById('kn-s').textContent = ln
-    ? 'Assets '+f$(ln.total_assets)+' · Liab '+f$(ln.total_liabilities) : '';
+    ? 'Assets ' + f$(ln.total_assets) + ' · Liab ' + f$(ln.total_liabilities) : '';
 }
 
 function renderInc(rawFiltered, gran) {
@@ -856,6 +875,11 @@ function renderInc(rawFiltered, gran) {
 }
 
 function renderBud(d) {
+  if (!d || !d.length) {
+    Plotly.react('c-bud', [{type:'bar', x:[], y:[], name:'No data'}],
+      lay({title:'Budget vs. Actual — Import Expense CSV to populate'}), CFG);
+    return;
+  }
   const cats=uniq(d.map(r=>r.category));
   const agg=cats.map(c=>{const rows=d.filter(r=>r.category===c);
     return {c,actual:rows.reduce((a,r)=>a+r.actual_usd,0),budget:rows.reduce((a,r)=>a+r.budget_usd,0)};});
@@ -863,17 +887,23 @@ function renderBud(d) {
     [{type:'bar',name:'Budget',x:agg.map(r=>r.c),y:agg.map(r=>r.budget),marker:{color:'#90CAF9'}},
      {type:'bar',name:'Actual',x:agg.map(r=>r.c),y:agg.map(r=>r.actual),
       marker:{color:agg.map(r=>r.actual>r.budget?'#EF5350':'#66BB6A')}}],
-    lay({barmode:'group',title:'Budget vs. Actual (USD)',
+    lay({barmode:'group',title:'Budget vs. Actual by Category (USD)',
       xaxis:{title:'Category'},yaxis:{title:'Amount (USD)'}}), CFG);
 }
 
 function renderDon(d) {
+  if (!d || !d.length) {
+    Plotly.react('c-don', [{type:'pie', hole:.45, labels:['No data'], values:[1],
+      marker:{colors:['#E0E0E0']}, textinfo:'label'}],
+      lay({title:'Expense Mix — Import Expense CSV to populate', margin:{t:40,b:20,l:20,r:20}}), CFG);
+    return;
+  }
   const mos=uniq(d.map(r=>r.month)), last=mos[mos.length-1];
   const md=d.filter(r=>r.month===last);
   Plotly.react('c-don',
     [{type:'pie',hole:.45,labels:md.map(r=>cap(r.category)),values:md.map(r=>r.actual_usd),
       marker:{colors:md.map(r=>COLORS[r.category]||'#999')},textinfo:'label+percent'}],
-    lay({title:'Expense Breakdown — '+(last||''),hovermode:'closest',margin:{t:40,b:20,l:20,r:20}}), CFG);
+    lay({title:'Expense Mix — '+(last||''),hovermode:'closest',margin:{t:40,b:20,l:20,r:20}}), CFG);
 }
 
 function renderNW(divId, d, gran) {
@@ -893,14 +923,14 @@ function renderNW(divId, d, gran) {
 function renderSav(d, gran) {
   const mos = d.map(r=>r.month), rev = [...d].reverse();
   const xLabel = gran === 'quarter' ? 'Quarter' : 'Month';
-  const title  = gran === 'quarter' ? 'Quarterly Income vs. Expenses & Savings (USD)'
-               : 'Income vs. Expenses & Savings (USD)';
+  const title  = gran === 'quarter' ? 'Quarterly Income vs. Expenses & Free Cash Flow (USD)'
+               : 'Income vs. Expenses & Free Cash Flow (USD)';
   Plotly.react('c-sav',
     [{type:'scatter',mode:'lines+markers',name:'Income',x:mos,y:d.map(r=>r.income),line:{color:'#42A5F5'}},
      {type:'scatter',mode:'lines+markers',name:'Expenses',x:mos,y:d.map(r=>r.expenses),line:{color:'#EF5350'}},
      {type:'scatter',x:[...mos,...rev.map(r=>r.month)],y:[...d.map(r=>r.income),...rev.map(r=>r.expenses)],
-      fill:'toself',fillcolor:'rgba(76,175,80,.15)',line:{color:'rgba(0,0,0,0)'},name:'Savings Zone',showlegend:true},
-     {type:'bar',name:'Net Savings',x:mos,y:d.map(r=>r.savings),
+      fill:'toself',fillcolor:'rgba(76,175,80,.15)',line:{color:'rgba(0,0,0,0)'},name:'FCF Zone',showlegend:true},
+     {type:'bar',name:'Free Cash Flow',x:mos,y:d.map(r=>r.savings),
       marker:{color:d.map(r=>r.savings>=0?'#4CAF50':'#EF5350')},opacity:.55}],
     lay({barmode:'overlay', title, xaxis:{title:xLabel}, yaxis:{title:'Amount (USD)'}}), CFG);
 }
@@ -1378,12 +1408,11 @@ function renderIncDetailTable(f) {
   const PCOL = {jorge:'#2196F3', clarisa:'#E91E63', freelance:'#FF9800', investment:'#9C27B0'};
   let h = `<div style='padding:12px 16px'>
     <div style='font-size:.8rem;font-weight:700;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em'>
-      Income Detail &mdash; Budget vs. Actuals
+      Income &mdash; Budget vs. Actuals
     </div>
     <table class='nw-tbl'><thead><tr>
-      <th>Person</th><th>Stream</th><th>Description</th><th>Currency</th><th>Frequency</th>
-      <th style='text-align:right'>Monthly Budget</th>
-      <th style='text-align:right'>Period Budget</th>
+      <th>Source</th><th>Stream</th>
+      <th style='text-align:right'>Budget/mo</th>
       <th style='text-align:right'>Actual (Period)</th>
       <th style='text-align:right'>Variance $</th>
       <th style='text-align:right'>Variance %</th>
@@ -1402,12 +1431,8 @@ function renderIncDetailTable(f) {
     const vColor = varAmt > 0 ? '#2E7D32' : varAmt < 0 ? '#C62828' : '';
     h += `<tr style='${isNew ? 'border-top:2px solid var(--border);' : ''}'>
       <td><span style='color:${pColor};font-weight:600'>${isNew ? cap(m.src) : ''}</span></td>
-      <td style='color:var(--text-muted)'>${m.type}</td>
       <td>${m.desc}</td>
-      <td><span style='font-weight:600;color:${m.cur === 'USD' ? '#2196F3' : '#FF9800'}'>${m.cur}</span></td>
-      <td style='color:var(--text-muted)'>${m.freq}</td>
       <td style='text-align:right;font-variant-numeric:tabular-nums'>${mb ? f$(mb) : '—'}</td>
-      <td style='text-align:right;font-variant-numeric:tabular-nums'>${pb ? f$(pb) : '—'}</td>
       <td style='text-align:right;font-variant-numeric:tabular-nums'>${act ? f$(act) : '—'}</td>
       <td style='text-align:right;font-variant-numeric:tabular-nums;color:${vColor}'>${pb && act ? (varAmt >= 0 ? '+' : '') + f$(varAmt) : '—'}</td>
       <td style='text-align:right;font-variant-numeric:tabular-nums;color:${vColor}'>${varPct !== null && act ? (varPct >= 0 ? '+' : '') + (varPct * 100).toFixed(1) + '%' : '—'}</td>
@@ -1415,11 +1440,10 @@ function renderIncDetailTable(f) {
   });
   const totalVar = totalActual - totalBudget;
   h += `<tr style='font-weight:700;border-top:2px solid var(--border)'>
-    <td colspan='5' style='text-align:right;padding-right:16px'>Total</td>
-    <td></td>
-    <td style='text-align:right'>${f$(totalBudget)}</td>
-    <td style='text-align:right'>${totalActual ? f$(totalActual) : '—'}</td>
-    <td style='text-align:right;color:${totalVar > 0 ? '#2E7D32' : totalVar < 0 ? '#C62828' : ''}'>${totalActual ? (totalVar >= 0 ? '+' : '') + f$(totalVar) : '—'}</td>
+    <td colspan='2' style='text-align:right;padding-right:16px;font-weight:700'>Total</td>
+    <td style='text-align:right;font-weight:700'>${f$(totalBudget / nMonths)}</td>
+    <td style='text-align:right;font-weight:700'>${totalActual ? f$(totalActual) : '—'}</td>
+    <td style='text-align:right;font-weight:700;color:${totalVar > 0 ? '#2E7D32' : totalVar < 0 ? '#C62828' : ''}'>${totalActual ? (totalVar >= 0 ? '+' : '') + f$(totalVar) : '—'}</td>
     <td></td>
   </tr></tbody></table></div>`;
   el.innerHTML = h;
@@ -1495,42 +1519,36 @@ function renderExpDetailTable(f) {
   if (!rows.length) { el.innerHTML = ''; return; }
   let h = `<div style='padding:12px 16px'>
     <div style='font-size:.8rem;font-weight:700;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em'>
-      Expense Detail &mdash; Budget vs. Actuals
+      Expenses &mdash; Budget vs. Actuals
     </div>
     <table class='nw-tbl'><thead><tr>
       <th>Type</th><th>Category</th>
-      <th style='text-align:right'>Period Budget</th>
+      <th style='text-align:right'>Budgeted</th>
       <th style='text-align:right'>Actual</th>
-      <th style='text-align:right'>Variance $</th>
-      <th style='text-align:right'>Variance %</th>
-      <th style='text-align:right'>% of Budget</th>
+      <th style='text-align:right'>Consumed %</th>
     </tr></thead><tbody>`;
   let totalBudget = 0, totalActual = 0, prevType = null;
   rows.forEach(r => {
     const isNew = r.budget_type !== prevType; prevType = r.budget_type;
-    const varAmt = r.actual_usd - r.budget_usd;
-    const varPct = r.budget_usd ? varAmt / r.budget_usd : null;
     const consPct = r.budget_usd ? r.actual_usd / r.budget_usd : null;
     totalBudget += r.budget_usd; totalActual += r.actual_usd;
-    const vColor = varAmt > 0 ? '#C62828' : varAmt < 0 ? '#2E7D32' : '';
+    const consColor = consPct !== null ? (consPct > 1 ? '#C62828' : consPct > 0.9 ? '#F57F17' : '#2E7D32') : '';
     const cColor = EXP_CAT_COLOR[r.category] || '#999';
     h += `<tr style='${isNew ? 'border-top:2px solid var(--border);' : ''}'>
       <td><span style='color:var(--text-muted);font-size:.75rem'>${isNew ? r.budget_type : ''}</span></td>
       <td><span style='color:${cColor};font-weight:600'>${r.category}</span></td>
       <td style='text-align:right;font-variant-numeric:tabular-nums'>${r.budget_usd ? f$(r.budget_usd) : '—'}</td>
       <td style='text-align:right;font-variant-numeric:tabular-nums'>${r.actual_usd ? f$(r.actual_usd) : '—'}</td>
-      <td style='text-align:right;font-variant-numeric:tabular-nums;color:${vColor}'>${r.budget_usd && r.actual_usd ? (varAmt >= 0 ? '+' : '') + f$(varAmt) : '—'}</td>
-      <td style='text-align:right;font-variant-numeric:tabular-nums;color:${vColor}'>${varPct !== null && r.actual_usd ? (varPct >= 0 ? '+' : '') + (varPct * 100).toFixed(1) + '%' : '—'}</td>
-      <td style='text-align:right;font-variant-numeric:tabular-nums'>${consPct !== null && r.actual_usd ? (consPct * 100).toFixed(1) + '%' : '—'}</td>
+      <td style='text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:${consColor}'>${consPct !== null && r.actual_usd ? (consPct * 100).toFixed(1) + '%' : '—'}</td>
     </tr>`;
   });
-  const totalVar = totalActual - totalBudget;
+  const totalConsPct = totalBudget ? totalActual / totalBudget : null;
+  const totalConsColor = totalConsPct !== null ? (totalConsPct > 1 ? '#C62828' : '#2E7D32') : '';
   h += `<tr style='font-weight:700;border-top:2px solid var(--border)'>
     <td colspan='2' style='text-align:right;padding-right:16px'>Total</td>
     <td style='text-align:right'>${f$(totalBudget)}</td>
     <td style='text-align:right'>${totalActual ? f$(totalActual) : '—'}</td>
-    <td style='text-align:right;color:${totalVar > 0 ? '#C62828' : totalVar < 0 ? '#2E7D32' : ''}'>${totalActual ? (totalVar >= 0 ? '+' : '') + f$(totalVar) : '—'}</td>
-    <td></td><td></td>
+    <td style='text-align:right;color:${totalConsColor}'>${totalConsPct !== null && totalActual ? (totalConsPct * 100).toFixed(1) + '%' : '—'}</td>
   </tr></tbody></table></div>`;
   el.innerHTML = h;
 }
@@ -2357,10 +2375,8 @@ function getPnLData(fStart, fEnd) {
 
 function renderPnL(fStart, fEnd) {
   const d = getPnLData(fStart, fEnd);
-  const rowInc = document.getElementById('pnl-kpi-inc');
-  const rowExp = document.getElementById('pnl-kpi-exp');
-  const rowNet = document.getElementById('pnl-kpi-net');
-  if (!rowInc) return;
+  const row = document.getElementById('pnl-kpi-row');
+  if (!row) return;
 
   const kpi = (lbl, val, sub, cls, vcolor) =>
     `<div class='kpi-card ${cls||''}'>
@@ -2372,23 +2388,23 @@ function renderPnL(fStart, fEnd) {
   const vsp = p => p !== null ? (p >= 0 ? '+' : '') + (p * 100).toFixed(1) + '%' : '—';
   const vc  = (v, fav) => v === 0 ? '' : fav ? '#2E7D32' : '#C62828';
 
-  const hasInc = d.budgetedIncome || d.actualIncome;
-  const hasExp = d.budgetedExpenses || d.actualExpenses;
-  rowInc.innerHTML =
-    kpi('Budgeted Income',  d.budgetedIncome  ? f$(d.budgetedIncome)  : '—', '', 'inc') +
-    kpi('Actual Income',    d.actualIncome    ? f$(d.actualIncome)    : '—', '', 'inc') +
-    kpi('Income Variance $',  hasInc ? vs(d.incomeVariance)  : '—', vsp(d.incomeVarPct),   '', vc(d.incomeVariance,  d.incomeVariance  >= 0)) +
-    kpi('Income Variance %',  hasInc ? vsp(d.incomeVarPct)  : '—', 'vs budget',            '', vc(d.incomeVariance,  d.incomeVariance  >= 0));
-  rowExp.innerHTML =
-    kpi('Budgeted Expenses', d.budgetedExpenses ? f$(d.budgetedExpenses) : '—', '', 'exp') +
-    kpi('Actual Expenses',   d.actualExpenses   ? f$(d.actualExpenses)   : '—', '', 'exp') +
-    kpi('Expense Variance $', hasExp ? vs(d.expenseVariance) : '—', vsp(d.expenseVarPct),  '', vc(d.expenseVariance, d.expenseVariance <= 0)) +
-    kpi('Expense Variance %', hasExp ? vsp(d.expenseVarPct) : '—', 'vs budget',            '', vc(d.expenseVariance, d.expenseVariance <= 0));
-  rowNet.innerHTML =
-    kpi('Budgeted Net Result', d.budgetedNet ? f$(d.budgetedNet) : '—', '') +
-    kpi('Actual Net Result',   d.actualNet   ? f$(d.actualNet)   : '—', '', '', d.actualNet > 0 ? '#2E7D32' : d.actualNet < 0 ? '#C62828' : '') +
-    kpi('Net Result Variance $', hasInc ? vs(d.netVariance) : '—', '',          '', vc(d.netVariance, d.netVariance >= 0)) +
-    kpi('Budget Deviation %', d.budgetDevPct !== null ? vsp(d.budgetDevPct) : '—', 'Net variance / budgeted income', '', vc(d.netVariance, d.netVariance >= 0));
+  row.innerHTML =
+    kpi('Actual Income',
+        d.actualIncome ? f$(d.actualIncome) : '—',
+        d.budgetedIncome ? 'Budget: ' + f$(d.budgetedIncome) + ' · Var: ' + vs(d.incomeVariance) : 'Budget: —',
+        'inc', '') +
+    kpi('Actual Expenses',
+        d.actualExpenses ? f$(d.actualExpenses) : '—',
+        d.budgetedExpenses ? 'Budget: ' + f$(d.budgetedExpenses) + ' · Var: ' + vs(d.expenseVariance) : 'Budget: —',
+        'exp', '') +
+    kpi('Free Cash Flow',
+        d.actualNet !== 0 ? f$(d.actualNet) : (d.actualIncome ? f$(d.actualIncome) : '—'),
+        d.budgetedNet ? 'Budgeted FCF: ' + f$(d.budgetedNet) : '',
+        '', d.actualNet > 0 ? '#2E7D32' : d.actualNet < 0 ? '#C62828' : '') +
+    kpi('Budget Deviation',
+        d.budgetDevPct !== null ? vsp(d.budgetDevPct) : '—',
+        'Net variance / budgeted income',
+        '', vc(d.netVariance, d.netVariance >= 0));
 
   renderPnLTable(d);
   renderPnLCharts(d);
@@ -2987,6 +3003,51 @@ function renderInvestments(f) {
 
 const CHART_IDS = ['c-sav','c-nw-ov','c-inc','c-xp','c-bud','c-don','c-nw','c-rates','c-prem','c-debt','c-inv-dist','c-cf-wf','c-cf-area','c-cf-proj','c-pnl-section','c-pnl-category','c-pnl-variance','c-pnl-trend','c-exp-trend','c-exp-variance'];
 
+function renderFXImpact(f) {
+  const el = document.getElementById('fx-impact-kpi');
+  if (!el) return;
+  const raw = DATA.inc_raw.filter(r => { const m = r[0].slice(0,7); return m >= f.s && m <= f.e; });
+  let vesBcvUSD = 0, vesMarketUSD = 0;
+  raw.forEach(([date, grp, amount]) => {
+    const meta = INC_META[grp]; if (!meta || meta.cur !== 'VES') return;
+    const rate = getRateForDate(date);
+    if (!rate.bcv_usd || !rate.mkt_usd) return;
+    vesBcvUSD    += amount / rate.bcv_usd;
+    vesMarketUSD += amount / rate.mkt_usd;
+  });
+  const overstatement    = vesBcvUSD - vesMarketUSD;
+  const overstatementPct = vesMarketUSD ? overstatement / vesMarketUSD : null;
+  const liveRatePrem     = LIVE_RATES ? (LIVE_RATES.mkt_usd - LIVE_RATES.bcv_usd) / LIVE_RATES.bcv_usd * 100 : null;
+  const liveDate         = LIVE_RATES ? LIVE_RATES.fecha : null;
+
+  el.innerHTML =
+    `<div class='kpi-card' style='border-top-color:#1565C0'>
+      <div class='kpi-lbl'>BCV Rate (Official)</div>
+      <div class='kpi-val'>${LIVE_RATES ? LIVE_RATES.bcv_usd.toLocaleString('en-US', {maximumFractionDigits:2}) : '—'}</div>
+      <div class='kpi-sub'>VES / USD${liveDate ? ' · ' + liveDate : ''}</div>
+    </div>` +
+    `<div class='kpi-card' style='border-top-color:#FF9800'>
+      <div class='kpi-lbl'>Parallel Market Rate</div>
+      <div class='kpi-val'>${LIVE_RATES ? LIVE_RATES.mkt_usd.toLocaleString('en-US', {maximumFractionDigits:2}) : '—'}</div>
+      <div class='kpi-sub'>VES / USD · Parallel</div>
+    </div>` +
+    `<div class='kpi-card' style='border-top-color:#EF5350'>
+      <div class='kpi-lbl'>Market Premium</div>
+      <div class='kpi-val' style='color:#C62828'>${liveRatePrem !== null ? '+' + liveRatePrem.toFixed(1) + '%' : '—'}</div>
+      <div class='kpi-sub'>Parallel over BCV (official rate haircut)</div>
+    </div>` +
+    `<div class='kpi-card' style='border-top-color:#9C27B0'>
+      <div class='kpi-lbl'>VES Income (BCV Basis)</div>
+      <div class='kpi-val'>${vesBcvUSD ? f$(vesBcvUSD) : '—'}</div>
+      <div class='kpi-sub'>Period VES income converted at official rate</div>
+    </div>` +
+    `<div class='kpi-card' style='border-top-color:#607D8B'>
+      <div class='kpi-lbl'>BCV Overstatement</div>
+      <div class='kpi-val' style='color:#C62828'>${overstatement ? '+' + f$(overstatement) : '—'}</div>
+      <div class='kpi-sub'>${overstatementPct !== null ? '+' + (overstatementPct * 100).toFixed(1) + '% vs market-rate equivalent' : 'BCV vs parallel-market basis'}</div>
+    </div>`;
+}
+
 function renderAll() {
   const f    = getF();
   const fS_r = byM(DATA.savings,   f.s, f.e);
@@ -2994,7 +3055,7 @@ function renderAll() {
   const fEAll = toExpMonthly(EXPENSE_ACTUALS, BUDGET_ITEMS);
   let   fE   = fEAll.length
     ? fEAll.filter(r => r.month >= f.s && r.month <= f.e)
-    : byM(DATA.exp_monthly,  f.s, f.e);
+    : [];
   const fS = aggregateSavByGran(fS_r, f.gran);
   const fN = aggregateNWByGran(fN_r,  f.gran);
   const fR = DATA.inc_raw.filter(r => { const m = r[0].slice(0,7); return m >= f.s && m <= f.e; });
@@ -3004,15 +3065,14 @@ function renderAll() {
   renderInc(fR, f.gran);
   renderXp(DATA.exposure);
   renderBud(fE);
-  renderDon(fE.length ? fE : DATA.exp_monthly);
+  renderDon(fE);
   renderNW('c-nw', fN, f.gran);
   renderTbl(fN_r);
   renderPremises();
+  renderFXImpact(f);
   renderIncPremises(fR, f.src, f.s, f.e);
-  renderIncKPIs(f);
   renderIncDetailTable(f);
   renderExpPremises(f.s, f.e);
-  renderExpKPIs(f);
   renderExpDetailTable(f);
   renderExpTrend(f);
   renderExpVarianceChart(f);
@@ -3021,7 +3081,6 @@ function renderAll() {
   renderCashFlow(fS_r, fE, fS, fR, f);
   renderInvestments(f);
   renderPnL(f.s, f.e);
-  renderOverviewBudgetKPIs();
   renderGranWarn();
   const expBadge = document.getElementById('exp-data-badge');
   if (expBadge) {
