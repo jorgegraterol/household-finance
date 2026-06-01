@@ -1,0 +1,234 @@
+date,source_type,description,amount,currency,rate_type
+2024-01-01,clarisa,Clarisa salary (VES@BCV),21000.00,VES,bcv
+2024-01-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-01-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-01-12,freelance,Web design project,800.00,USD,-
+2024-01-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-01-20,investment,Dividend payout,95.00,USD,-
+2024-01-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-01-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-02-01,clarisa,Clarisa salary (VES@BCV),23169.00,VES,bcv
+2024-02-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-02-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-02-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-02-20,investment,Dividend payout,70.00,USD,-
+2024-02-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-02-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-03-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-03-01,clarisa,Clarisa salary (VES@BCV),24813.00,VES,bcv
+2024-03-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-03-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-03-14,freelance,Consulting session,450.00,USD,-
+2024-03-20,investment,Dividend payout,115.00,USD,-
+2024-03-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-03-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-03-31,jorge,Jorge quarterly bonus (USD),1200.00,USD,-
+2024-04-01,clarisa,Clarisa salary (VES@BCV),27797.00,VES,bcv
+2024-04-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-04-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-04-09,freelance,Logo design,600.00,USD,-
+2024-04-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-04-20,investment,Dividend payout,80.00,USD,-
+2024-04-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-04-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-05-01,clarisa,Clarisa salary (VES@BCV),30746.00,VES,bcv
+2024-05-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-05-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-05-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-05-20,investment,Dividend payout,130.00,USD,-
+2024-05-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-05-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-06-01,clarisa,Clarisa salary (VES@BCV),32973.00,VES,bcv
+2024-06-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-06-05,freelance,Brand identity project,1100.00,USD,-
+2024-06-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-06-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-06-20,investment,Dividend payout,105.00,USD,-
+2024-06-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-06-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-06-30,jorge,Jorge quarterly bonus (USD),1200.00,USD,-
+2024-07-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-07-01,clarisa,Clarisa salary (VES@BCV),36797.00,VES,bcv
+2024-07-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-07-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-07-18,freelance,Social media content,380.00,USD,-
+2024-07-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-07-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-08-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-08-01,clarisa,Clarisa salary (VES@BCV),40786.00,VES,bcv
+2024-08-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-08-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-08-20,investment,Dividend payout,140.00,USD,-
+2024-08-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-08-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-09-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-09-01,clarisa,Clarisa salary (VES@BCV),43821.00,VES,bcv
+2024-09-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-09-10,freelance,Mobile app UI design,850.00,USD,-
+2024-09-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-09-20,investment,Dividend payout,90.00,USD,-
+2024-09-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-09-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-09-30,jorge,Jorge quarterly bonus (USD),1200.00,USD,-
+2024-10-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-10-01,clarisa,Clarisa salary (VES@BCV),48717.00,VES,bcv
+2024-10-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-10-08,freelance,E-commerce redesign,720.00,USD,-
+2024-10-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-10-20,investment,Dividend payout,125.00,USD,-
+2024-10-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-10-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-11-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-11-01,clarisa,Clarisa salary (VES@BCV),54087.00,VES,bcv
+2024-11-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-11-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-11-20,investment,Dividend payout,85.00,USD,-
+2024-11-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-11-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-12-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2024-12-01,clarisa,Clarisa salary (VES@BCV),58245.00,VES,bcv
+2024-12-05,freelance,Presentation design,480.00,USD,-
+2024-12-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2024-12-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2024-12-20,investment,Dividend payout Q4,160.00,USD,-
+2024-12-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2024-12-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2024-12-31,jorge,Jorge quarterly bonus (USD),1200.00,USD,-
+2024-12-31,jorge,Jorge annual bonus (USD),1800.00,USD,-
+2025-01-01,clarisa,Clarisa salary (VES@BCV),64509.00,VES,bcv
+2025-01-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-01-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-01-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-01-15,freelance,Web design project,950.00,USD,-
+2025-01-20,investment,Dividend payout,110.00,USD,-
+2025-01-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-01-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-02-01,clarisa,Clarisa salary (VES@BCV),71699.00,VES,bcv
+2025-02-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-02-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-02-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-02-20,investment,Dividend payout,75.00,USD,-
+2025-02-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-02-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-03-01,clarisa,Clarisa salary (VES@BCV),77419.00,VES,bcv
+2025-03-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-03-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-03-12,freelance,Consulting session,500.00,USD,-
+2025-03-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-03-20,investment,Dividend payout,130.00,USD,-
+2025-03-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-03-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-03-31,jorge,Jorge quarterly bonus (USD),1200.00,USD,-
+2025-04-01,clarisa,Clarisa salary (VES@BCV),85439.00,VES,bcv
+2025-04-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-04-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-04-07,freelance,Brand identity project,1400.00,USD,-
+2025-04-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-04-20,investment,Dividend payout,95.00,USD,-
+2025-04-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-04-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-05-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-05-01,clarisa,Clarisa salary (VES@BCV),95016.00,VES,bcv
+2025-05-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-05-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-05-20,investment,Dividend payout,140.00,USD,-
+2025-05-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-05-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-06-01,clarisa,Clarisa salary (VES@BCV),102901.00,VES,bcv
+2025-06-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-06-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-06-10,freelance,Mobile app UI design,900.00,USD,-
+2025-06-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-06-20,investment,Dividend payout,120.00,USD,-
+2025-06-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-06-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-06-30,jorge,Jorge quarterly bonus (USD),1200.00,USD,-
+2025-07-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-07-01,clarisa,Clarisa salary (VES@BCV),113192.00,VES,bcv
+2025-07-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-07-14,freelance,Social media content,400.00,USD,-
+2025-07-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-07-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-07-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-08-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-08-01,clarisa,Clarisa salary (VES@BCV),125877.00,VES,bcv
+2025-08-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-08-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-08-20,investment,Dividend payout,150.00,USD,-
+2025-08-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-08-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-09-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-09-01,clarisa,Clarisa salary (VES@BCV),138998.00,VES,bcv
+2025-09-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-09-08,freelance,Logo design,650.00,USD,-
+2025-09-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-09-20,investment,Dividend payout,100.00,USD,-
+2025-09-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-09-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-09-30,jorge,Jorge quarterly bonus (USD),1200.00,USD,-
+2025-10-01,clarisa,Clarisa salary (VES@BCV),150006.00,VES,bcv
+2025-10-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-10-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-10-11,freelance,UX audit,550.00,USD,-
+2025-10-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-10-20,investment,Dividend payout,135.00,USD,-
+2025-10-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-10-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-11-01,clarisa,Clarisa salary (VES@BCV),166717.00,VES,bcv
+2025-11-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-11-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-11-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-11-20,investment,Dividend payout,90.00,USD,-
+2025-11-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-11-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-12-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2025-12-01,clarisa,Clarisa salary (VES@BCV),184755.00,VES,bcv
+2025-12-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2025-12-09,freelance,Newsletter design,350.00,USD,-
+2025-12-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2025-12-20,investment,Dividend payout Q4,180.00,USD,-
+2025-12-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2025-12-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2025-12-31,jorge,Jorge annual bonus (USD),1800.00,USD,-
+2025-12-31,jorge,Jorge quarterly bonus (USD),1200.00,USD,-
+2026-01-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2026-01-01,clarisa,Clarisa salary (VES@BCV),198861.00,VES,bcv
+2026-01-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2026-01-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2026-01-15,freelance,Web design project,800.00,USD,-
+2026-01-20,investment,Dividend payout Q4,150.00,USD,-
+2026-01-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2026-01-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2026-02-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2026-02-01,clarisa,Clarisa salary (VES@BCV),220758.00,VES,bcv
+2026-02-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2026-02-10,freelance,Consulting session,400.00,USD,-
+2026-02-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2026-02-20,investment,Dividend payout,75.00,USD,-
+2026-02-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2026-02-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2026-03-01,clarisa,Clarisa salary (VES@BCV),241436.00,VES,bcv
+2026-03-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2026-03-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2026-03-12,freelance,Logo design,600.00,USD,-
+2026-03-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2026-03-20,investment,Dividend payout,120.00,USD,-
+2026-03-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2026-03-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2026-03-31,jorge,Jorge quarterly bonus (USD),1200.00,USD,-
+2026-04-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2026-04-01,clarisa,Clarisa salary (VES@BCV),263720.00,VES,bcv
+2026-04-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2026-04-08,freelance,Brand identity project,1200.00,USD,-
+2026-04-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2026-04-20,investment,Dividend payout,90.00,USD,-
+2026-04-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2026-04-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
+2026-05-01,clarisa,Clarisa salary (VES@BCV),292267.00,VES,bcv
+2026-05-01,clarisa,Clarisa salary (USD),2400.00,USD,-
+2026-05-07,freelance,Social media content,350.00,USD,-
+2026-05-07,jorge,Jorge salary W1 (VES),100000.00,VES,market
+2026-05-12,investment,Dividend payout,110.00,USD,-
+2026-05-14,jorge,Jorge salary W2 (VES base+bonus),600000.00,VES,market
+2026-05-21,jorge,Jorge salary W3 (VES),100000.00,VES,market
+2026-05-28,jorge,Jorge salary W4 (VES additional),350000.00,VES,market
