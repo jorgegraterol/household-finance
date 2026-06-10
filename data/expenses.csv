@@ -1,202 +1,230 @@
-date,category,description,amount,currency,budget
-2024-01-03,housing,Rent,1200.00,USD,1200.00
-2024-01-05,utilities,Electricity & internet,115.00,USD,130.00
-2024-01-10,groceries,Weekly grocery run,275.00,USD,300.00
-2024-01-14,transport,Fuel & parking,90.00,USD,100.00
-2024-01-18,health,Gym membership,45.00,USD,50.00
-2024-01-22,entertainment,Streaming services,35.00,USD,40.00
-2024-01-27,dining,Restaurants,165.00,USD,150.00
-2024-02-03,housing,Rent,1200.00,USD,1200.00
-2024-02-05,utilities,Electricity & internet,140.00,USD,130.00
-2024-02-10,groceries,Weekly grocery run,310.00,USD,300.00
-2024-02-14,transport,Fuel & parking,85.00,USD,100.00
-2024-02-18,health,Gym membership,45.00,USD,50.00
-2024-02-22,entertainment,Streaming services,35.00,USD,40.00
-2024-02-27,dining,Restaurants,130.00,USD,150.00
-2024-03-03,housing,Rent,1200.00,USD,1200.00
-2024-03-05,utilities,Electricity & internet,105.00,USD,130.00
-2024-03-10,groceries,Weekly grocery run,285.00,USD,300.00
-2024-03-14,transport,Fuel & parking,98.00,USD,100.00
-2024-03-18,health,Gym membership,45.00,USD,50.00
-2024-03-22,entertainment,Streaming services,40.00,USD,40.00
-2024-03-27,dining,Restaurants,195.00,USD,150.00
-2024-04-03,housing,Rent,1200.00,USD,1200.00
-2024-04-05,utilities,Electricity & internet,120.00,USD,130.00
-2024-04-10,groceries,Weekly grocery run,270.00,USD,300.00
-2024-04-14,transport,Fuel & parking,92.00,USD,100.00
-2024-04-18,health,Gym membership,45.00,USD,50.00
-2024-04-22,entertainment,Streaming services,35.00,USD,40.00
-2024-04-27,dining,Restaurants,145.00,USD,150.00
-2024-05-03,housing,Rent,1200.00,USD,1200.00
-2024-05-05,utilities,Electricity & internet,130.00,USD,130.00
-2024-05-10,groceries,Weekly grocery run,290.00,USD,300.00
-2024-05-14,transport,Fuel & parking,88.00,USD,100.00
-2024-05-18,health,Gym membership,45.00,USD,50.00
-2024-05-22,entertainment,Streaming services,35.00,USD,40.00
-2024-05-27,dining,Restaurants,155.00,USD,150.00
-2024-06-03,housing,Rent,1200.00,USD,1200.00
-2024-06-05,utilities,Electricity & internet,150.00,USD,130.00
-2024-06-10,groceries,Weekly grocery run,295.00,USD,300.00
-2024-06-14,transport,Fuel & parking,105.00,USD,100.00
-2024-06-18,health,Gym membership,45.00,USD,50.00
-2024-06-22,entertainment,Streaming services,50.00,USD,40.00
-2024-06-27,dining,Restaurants,220.00,USD,150.00
-2024-07-03,housing,Rent,1200.00,USD,1200.00
-2024-07-05,utilities,Electricity & internet,155.00,USD,130.00
-2024-07-10,groceries,Weekly grocery run,300.00,USD,300.00
-2024-07-14,transport,Fuel & parking,96.00,USD,100.00
-2024-07-18,health,Gym membership,45.00,USD,50.00
-2024-07-22,entertainment,Streaming services,55.00,USD,40.00
-2024-07-27,dining,Restaurants,185.00,USD,150.00
-2024-08-03,housing,Rent,1200.00,USD,1200.00
-2024-08-05,utilities,Electricity & internet,145.00,USD,130.00
-2024-08-10,groceries,Weekly grocery run,315.00,USD,300.00
-2024-08-14,transport,Fuel & parking,100.00,USD,100.00
-2024-08-18,health,Gym membership,45.00,USD,50.00
-2024-08-22,entertainment,Streaming services,45.00,USD,40.00
-2024-08-27,dining,Restaurants,160.00,USD,150.00
-2024-09-03,housing,Rent,1200.00,USD,1200.00
-2024-09-05,utilities,Electricity & internet,120.00,USD,130.00
-2024-09-10,groceries,Weekly grocery run,280.00,USD,300.00
-2024-09-14,transport,Fuel & parking,93.00,USD,100.00
-2024-09-18,health,Gym membership,45.00,USD,50.00
-2024-09-22,entertainment,Streaming services,35.00,USD,40.00
-2024-09-27,dining,Restaurants,140.00,USD,150.00
-2024-10-03,housing,Rent,1200.00,USD,1200.00
-2024-10-05,utilities,Electricity & internet,115.00,USD,130.00
-2024-10-10,groceries,Weekly grocery run,275.00,USD,300.00
-2024-10-14,transport,Fuel & parking,97.00,USD,100.00
-2024-10-18,health,Gym membership,45.00,USD,50.00
-2024-10-22,entertainment,Streaming services,35.00,USD,40.00
-2024-10-27,dining,Restaurants,125.00,USD,150.00
-2024-11-03,housing,Rent,1200.00,USD,1200.00
-2024-11-05,utilities,Electricity & internet,130.00,USD,130.00
-2024-11-10,groceries,Weekly grocery run,295.00,USD,300.00
-2024-11-14,transport,Fuel & parking,88.00,USD,100.00
-2024-11-18,health,Gym membership,45.00,USD,50.00
-2024-11-22,entertainment,Streaming services,40.00,USD,40.00
-2024-11-27,dining,Restaurants,175.00,USD,150.00
-2024-12-03,housing,Rent,1200.00,USD,1200.00
-2024-12-05,utilities,Electricity & internet,125.00,USD,130.00
-2024-12-10,groceries,Weekly grocery run,330.00,USD,300.00
-2024-12-14,transport,Fuel & parking,92.00,USD,100.00
-2024-12-18,health,Gym membership,45.00,USD,50.00
-2024-12-22,entertainment,Streaming services,60.00,USD,40.00
-2024-12-27,dining,Restaurants,270.00,USD,150.00
-2025-01-03,housing,Rent,1200.00,USD,1200.00
-2025-01-05,utilities,Electricity & internet,118.00,USD,130.00
-2025-01-10,groceries,Weekly grocery run,280.00,USD,300.00
-2025-01-14,transport,Fuel & parking,91.00,USD,100.00
-2025-01-18,health,Gym membership,45.00,USD,50.00
-2025-01-22,entertainment,Streaming services,35.00,USD,40.00
-2025-01-27,dining,Restaurants,160.00,USD,150.00
-2025-02-03,housing,Rent,1200.00,USD,1200.00
-2025-02-05,utilities,Electricity & internet,138.00,USD,130.00
-2025-02-10,groceries,Weekly grocery run,305.00,USD,300.00
-2025-02-14,transport,Fuel & parking,82.00,USD,100.00
-2025-02-18,health,Gym membership,45.00,USD,50.00
-2025-02-22,entertainment,Streaming services,35.00,USD,40.00
-2025-02-27,dining,Restaurants,125.00,USD,150.00
-2025-03-03,housing,Rent,1200.00,USD,1200.00
-2025-03-05,utilities,Electricity & internet,108.00,USD,130.00
-2025-03-10,groceries,Weekly grocery run,278.00,USD,300.00
-2025-03-14,transport,Fuel & parking,100.00,USD,100.00
-2025-03-18,health,Gym membership,45.00,USD,50.00
-2025-03-22,entertainment,Streaming services,38.00,USD,40.00
-2025-03-27,dining,Restaurants,190.00,USD,150.00
-2025-04-03,housing,Rent,1200.00,USD,1200.00
-2025-04-05,utilities,Electricity & internet,122.00,USD,130.00
-2025-04-10,groceries,Weekly grocery run,265.00,USD,300.00
-2025-04-14,transport,Fuel & parking,94.00,USD,100.00
-2025-04-18,health,Gym membership,45.00,USD,50.00
-2025-04-22,entertainment,Streaming services,35.00,USD,40.00
-2025-04-27,dining,Restaurants,150.00,USD,150.00
-2025-05-03,housing,Rent,1200.00,USD,1200.00
-2025-05-05,utilities,Electricity & internet,132.00,USD,130.00
-2025-05-10,groceries,Weekly grocery run,288.00,USD,300.00
-2025-05-14,transport,Fuel & parking,87.00,USD,100.00
-2025-05-18,health,Gym membership,45.00,USD,50.00
-2025-05-22,entertainment,Streaming services,35.00,USD,40.00
-2025-05-27,dining,Restaurants,158.00,USD,150.00
-2025-06-03,housing,Rent,1200.00,USD,1200.00
-2025-06-05,utilities,Electricity & internet,148.00,USD,130.00
-2025-06-10,groceries,Weekly grocery run,295.00,USD,300.00
-2025-06-14,transport,Fuel & parking,108.00,USD,100.00
-2025-06-18,health,Gym membership,45.00,USD,50.00
-2025-06-22,entertainment,Streaming services,52.00,USD,40.00
-2025-06-27,dining,Restaurants,225.00,USD,150.00
-2025-07-03,housing,Rent,1200.00,USD,1200.00
-2025-07-05,utilities,Electricity & internet,153.00,USD,130.00
-2025-07-10,groceries,Weekly grocery run,302.00,USD,300.00
-2025-07-14,transport,Fuel & parking,98.00,USD,100.00
-2025-07-18,health,Gym membership,45.00,USD,50.00
-2025-07-22,entertainment,Streaming services,58.00,USD,40.00
-2025-07-27,dining,Restaurants,188.00,USD,150.00
-2025-08-03,housing,Rent,1200.00,USD,1200.00
-2025-08-05,utilities,Electricity & internet,140.00,USD,130.00
-2025-08-10,groceries,Weekly grocery run,318.00,USD,300.00
-2025-08-14,transport,Fuel & parking,103.00,USD,100.00
-2025-08-18,health,Gym membership,45.00,USD,50.00
-2025-08-22,entertainment,Streaming services,48.00,USD,40.00
-2025-08-27,dining,Restaurants,162.00,USD,150.00
-2025-09-03,housing,Rent,1200.00,USD,1200.00
-2025-09-05,utilities,Electricity & internet,118.00,USD,130.00
-2025-09-10,groceries,Weekly grocery run,275.00,USD,300.00
-2025-09-14,transport,Fuel & parking,95.00,USD,100.00
-2025-09-18,health,Gym membership,45.00,USD,50.00
-2025-09-22,entertainment,Streaming services,35.00,USD,40.00
-2025-09-27,dining,Restaurants,142.00,USD,150.00
-2025-10-03,housing,Rent,1200.00,USD,1200.00
-2025-10-05,utilities,Electricity & internet,112.00,USD,130.00
-2025-10-10,groceries,Weekly grocery run,272.00,USD,300.00
-2025-10-14,transport,Fuel & parking,99.00,USD,100.00
-2025-10-18,health,Gym membership,45.00,USD,50.00
-2025-10-22,entertainment,Streaming services,35.00,USD,40.00
-2025-10-27,dining,Restaurants,128.00,USD,150.00
-2025-11-03,housing,Rent,1200.00,USD,1200.00
-2025-11-05,utilities,Electricity & internet,128.00,USD,130.00
-2025-11-10,groceries,Weekly grocery run,292.00,USD,300.00
-2025-11-14,transport,Fuel & parking,85.00,USD,100.00
-2025-11-18,health,Gym membership,45.00,USD,50.00
-2025-11-22,entertainment,Streaming services,42.00,USD,40.00
-2025-11-27,dining,Restaurants,178.00,USD,150.00
-2025-12-03,housing,Rent,1200.00,USD,1200.00
-2025-12-05,utilities,Electricity & internet,122.00,USD,130.00
-2025-12-10,groceries,Weekly grocery run,335.00,USD,300.00
-2025-12-14,transport,Fuel & parking,90.00,USD,100.00
-2025-12-18,health,Gym membership,45.00,USD,50.00
-2025-12-22,entertainment,Streaming services,65.00,USD,40.00
-2025-12-27,dining,Restaurants,265.00,USD,150.00
-2026-01-03,housing,Rent,1200.00,USD,1200.00
-2026-01-05,utilities,Electricity & internet,120.00,USD,130.00
-2026-01-10,groceries,Weekly grocery run,280.00,USD,300.00
-2026-01-15,transport,Fuel & parking,95.00,USD,100.00
-2026-01-18,health,Gym membership,45.00,USD,50.00
-2026-01-22,entertainment,Streaming services,35.00,USD,40.00
-2026-01-25,dining,Restaurants,180.00,USD,150.00
-2026-02-03,housing,Rent,1200.00,USD,1200.00
-2026-02-05,utilities,Electricity & internet,135.00,USD,130.00
-2026-02-10,groceries,Weekly grocery run,310.00,USD,300.00
-2026-02-14,transport,Fuel & parking,88.00,USD,100.00
-2026-02-18,health,Gym membership,45.00,USD,50.00
-2026-02-20,entertainment,Streaming services,35.00,USD,40.00
-2026-02-26,dining,Restaurants,145.00,USD,150.00
-2026-03-03,housing,Rent,1200.00,USD,1200.00
-2026-03-05,utilities,Electricity & internet,115.00,USD,130.00
-2026-03-10,groceries,Weekly grocery run,295.00,USD,300.00
-2026-03-15,transport,Fuel & parking,102.00,USD,100.00
-2026-03-18,health,Gym membership,45.00,USD,50.00
-2026-03-22,entertainment,Streaming services,35.00,USD,40.00
-2026-03-28,dining,Restaurants,210.00,USD,150.00
-2026-04-03,housing,Rent,1200.00,USD,1200.00
-2026-04-05,utilities,Electricity & internet,125.00,USD,130.00
-2026-04-10,groceries,Weekly grocery run,275.00,USD,300.00
-2026-04-14,transport,Fuel & parking,92.00,USD,100.00
-2026-04-18,health,Gym membership,45.00,USD,50.00
-2026-04-22,entertainment,Streaming services,35.00,USD,40.00
-2026-04-27,dining,Restaurants,165.00,USD,150.00
-2026-05-03,housing,Rent,1200.00,USD,1200.00
-2026-05-05,utilities,Electricity & internet,118.00,USD,130.00
-2026-05-10,groceries,Weekly grocery run,290.00,USD,300.00
-2026-05-13,transport,Fuel & parking,97.00,USD,100.00
-2026-05-15,health,Gym membership,45.00,USD,50.00
+date,category,description,amount,currency,budget,rate_type
+2024-01-03,housing,Rent,1200.0,USD,1200.0,-
+2024-01-05,utilities,Electricity & internet,115.0,USD,130.0,-
+2024-01-10,groceries,Weekly grocery run,275.0,USD,300.0,-
+2024-01-14,transport,Fuel & parking,90.0,USD,100.0,-
+2024-01-18,health,Gym membership,45.0,USD,50.0,-
+2024-01-22,entertainment,Streaming services,35.0,USD,40.0,-
+2024-01-27,dining,Restaurants,165.0,USD,150.0,-
+2024-02-03,housing,Rent,1200.0,USD,1200.0,-
+2024-02-05,debt_service,"Student loan payment (principal+interest, reconstructed)",401.75,USD,420.0,-
+2024-02-05,utilities,Electricity & internet,140.0,USD,130.0,-
+2024-02-10,groceries,Weekly grocery run,310.0,USD,300.0,-
+2024-02-14,transport,Fuel & parking,85.0,USD,100.0,-
+2024-02-18,health,Gym membership,45.0,USD,50.0,-
+2024-02-22,entertainment,Streaming services,35.0,USD,40.0,-
+2024-02-27,dining,Restaurants,130.0,USD,150.0,-
+2024-03-03,housing,Rent,1200.0,USD,1200.0,-
+2024-03-05,debt_service,"Student loan payment (principal+interest, reconstructed)",400.38,USD,420.0,-
+2024-03-05,utilities,Electricity & internet,105.0,USD,130.0,-
+2024-03-10,groceries,Weekly grocery run,285.0,USD,300.0,-
+2024-03-14,transport,Fuel & parking,98.0,USD,100.0,-
+2024-03-18,health,Gym membership,45.0,USD,50.0,-
+2024-03-22,entertainment,Streaming services,40.0,USD,40.0,-
+2024-03-27,dining,Restaurants,195.0,USD,150.0,-
+2024-04-03,housing,Rent,1200.0,USD,1200.0,-
+2024-04-05,utilities,Electricity & internet,120.0,USD,130.0,-
+2024-04-05,debt_service,"Student loan payment (principal+interest, reconstructed)",399.0,USD,420.0,-
+2024-04-10,groceries,Weekly grocery run,270.0,USD,300.0,-
+2024-04-14,transport,Fuel & parking,92.0,USD,100.0,-
+2024-04-18,health,Gym membership,45.0,USD,50.0,-
+2024-04-22,entertainment,Streaming services,35.0,USD,40.0,-
+2024-04-27,dining,Restaurants,145.0,USD,150.0,-
+2024-05-03,housing,Rent,1200.0,USD,1200.0,-
+2024-05-05,debt_service,"Student loan payment (principal+interest, reconstructed)",397.62,USD,420.0,-
+2024-05-05,utilities,Electricity & internet,130.0,USD,130.0,-
+2024-05-10,groceries,Weekly grocery run,290.0,USD,300.0,-
+2024-05-14,transport,Fuel & parking,88.0,USD,100.0,-
+2024-05-18,health,Gym membership,45.0,USD,50.0,-
+2024-05-22,entertainment,Streaming services,35.0,USD,40.0,-
+2024-05-27,dining,Restaurants,155.0,USD,150.0,-
+2024-06-03,housing,Rent,1200.0,USD,1200.0,-
+2024-06-05,utilities,Electricity & internet,150.0,USD,130.0,-
+2024-06-05,debt_service,"Student loan payment (principal+interest, reconstructed)",396.25,USD,420.0,-
+2024-06-10,groceries,Weekly grocery run,295.0,USD,300.0,-
+2024-06-14,transport,Fuel & parking,105.0,USD,100.0,-
+2024-06-18,health,Gym membership,45.0,USD,50.0,-
+2024-06-22,entertainment,Streaming services,50.0,USD,40.0,-
+2024-06-27,dining,Restaurants,220.0,USD,150.0,-
+2024-07-03,housing,Rent,1200.0,USD,1200.0,-
+2024-07-05,debt_service,"Student loan payment (principal+interest, reconstructed)",394.88,USD,420.0,-
+2024-07-05,utilities,Electricity & internet,155.0,USD,130.0,-
+2024-07-10,groceries,Weekly grocery run,300.0,USD,300.0,-
+2024-07-14,transport,Fuel & parking,96.0,USD,100.0,-
+2024-07-18,health,Gym membership,45.0,USD,50.0,-
+2024-07-22,entertainment,Streaming services,55.0,USD,40.0,-
+2024-07-27,dining,Restaurants,185.0,USD,150.0,-
+2024-08-03,housing,Rent,1200.0,USD,1200.0,-
+2024-08-05,utilities,Electricity & internet,145.0,USD,130.0,-
+2024-08-05,debt_service,"Student loan payment (principal+interest, reconstructed)",393.5,USD,420.0,-
+2024-08-10,groceries,Weekly grocery run,315.0,USD,300.0,-
+2024-08-14,transport,Fuel & parking,100.0,USD,100.0,-
+2024-08-18,health,Gym membership,45.0,USD,50.0,-
+2024-08-22,entertainment,Streaming services,45.0,USD,40.0,-
+2024-08-27,dining,Restaurants,160.0,USD,150.0,-
+2024-09-03,housing,Rent,1200.0,USD,1200.0,-
+2024-09-05,utilities,Electricity & internet,120.0,USD,130.0,-
+2024-09-05,debt_service,"Student loan payment (principal+interest, reconstructed)",392.12,USD,420.0,-
+2024-09-10,groceries,Weekly grocery run,280.0,USD,300.0,-
+2024-09-14,transport,Fuel & parking,93.0,USD,100.0,-
+2024-09-18,health,Gym membership,45.0,USD,50.0,-
+2024-09-22,entertainment,Streaming services,35.0,USD,40.0,-
+2024-09-27,dining,Restaurants,140.0,USD,150.0,-
+2024-10-03,housing,Rent,1200.0,USD,1200.0,-
+2024-10-05,debt_service,"Student loan payment (principal+interest, reconstructed)",390.75,USD,420.0,-
+2024-10-05,utilities,Electricity & internet,115.0,USD,130.0,-
+2024-10-10,groceries,Weekly grocery run,275.0,USD,300.0,-
+2024-10-14,transport,Fuel & parking,97.0,USD,100.0,-
+2024-10-18,health,Gym membership,45.0,USD,50.0,-
+2024-10-22,entertainment,Streaming services,35.0,USD,40.0,-
+2024-10-27,dining,Restaurants,125.0,USD,150.0,-
+2024-11-03,housing,Rent,1200.0,USD,1200.0,-
+2024-11-05,utilities,Electricity & internet,130.0,USD,130.0,-
+2024-11-05,debt_service,"Student loan payment (principal+interest, reconstructed)",389.38,USD,420.0,-
+2024-11-10,groceries,Weekly grocery run,295.0,USD,300.0,-
+2024-11-14,transport,Fuel & parking,88.0,USD,100.0,-
+2024-11-18,health,Gym membership,45.0,USD,50.0,-
+2024-11-22,entertainment,Streaming services,40.0,USD,40.0,-
+2024-11-27,dining,Restaurants,175.0,USD,150.0,-
+2024-12-03,housing,Rent,1200.0,USD,1200.0,-
+2024-12-05,debt_service,"Student loan payment (principal+interest, reconstructed)",388.0,USD,420.0,-
+2024-12-05,utilities,Electricity & internet,125.0,USD,130.0,-
+2024-12-10,groceries,Weekly grocery run,330.0,USD,300.0,-
+2024-12-14,transport,Fuel & parking,92.0,USD,100.0,-
+2024-12-18,health,Gym membership,45.0,USD,50.0,-
+2024-12-22,entertainment,Streaming services,60.0,USD,40.0,-
+2024-12-27,dining,Restaurants,270.0,USD,150.0,-
+2025-01-03,housing,Rent,1200.0,USD,1200.0,-
+2025-01-05,debt_service,"Student loan payment (principal+interest, reconstructed)",386.62,USD,420.0,-
+2025-01-05,utilities,Electricity & internet,118.0,USD,130.0,-
+2025-01-10,groceries,Weekly grocery run,280.0,USD,300.0,-
+2025-01-14,transport,Fuel & parking,91.0,USD,100.0,-
+2025-01-18,health,Gym membership,45.0,USD,50.0,-
+2025-01-22,entertainment,Streaming services,35.0,USD,40.0,-
+2025-01-27,dining,Restaurants,160.0,USD,150.0,-
+2025-02-03,housing,Rent,1200.0,USD,1200.0,-
+2025-02-05,debt_service,"Student loan payment (principal+interest, reconstructed)",385.25,USD,420.0,-
+2025-02-05,utilities,Electricity & internet,138.0,USD,130.0,-
+2025-02-10,groceries,Weekly grocery run,305.0,USD,300.0,-
+2025-02-14,transport,Fuel & parking,82.0,USD,100.0,-
+2025-02-18,health,Gym membership,45.0,USD,50.0,-
+2025-02-22,entertainment,Streaming services,35.0,USD,40.0,-
+2025-02-27,dining,Restaurants,125.0,USD,150.0,-
+2025-03-03,housing,Rent,1200.0,USD,1200.0,-
+2025-03-05,utilities,Electricity & internet,108.0,USD,130.0,-
+2025-03-05,debt_service,"Student loan payment (principal+interest, reconstructed)",383.88,USD,420.0,-
+2025-03-10,groceries,Weekly grocery run,278.0,USD,300.0,-
+2025-03-14,transport,Fuel & parking,100.0,USD,100.0,-
+2025-03-18,health,Gym membership,45.0,USD,50.0,-
+2025-03-22,entertainment,Streaming services,38.0,USD,40.0,-
+2025-03-27,dining,Restaurants,190.0,USD,150.0,-
+2025-04-03,housing,Rent,1200.0,USD,1200.0,-
+2025-04-05,utilities,Electricity & internet,122.0,USD,130.0,-
+2025-04-05,debt_service,"Student loan payment (principal+interest, reconstructed)",382.5,USD,420.0,-
+2025-04-10,groceries,Weekly grocery run,265.0,USD,300.0,-
+2025-04-14,transport,Fuel & parking,94.0,USD,100.0,-
+2025-04-18,health,Gym membership,45.0,USD,50.0,-
+2025-04-22,entertainment,Streaming services,35.0,USD,40.0,-
+2025-04-27,dining,Restaurants,150.0,USD,150.0,-
+2025-05-03,housing,Rent,1200.0,USD,1200.0,-
+2025-05-05,debt_service,"Student loan payment (principal+interest, reconstructed)",381.12,USD,420.0,-
+2025-05-05,utilities,Electricity & internet,132.0,USD,130.0,-
+2025-05-10,groceries,Weekly grocery run,288.0,USD,300.0,-
+2025-05-14,transport,Fuel & parking,87.0,USD,100.0,-
+2025-05-18,health,Gym membership,45.0,USD,50.0,-
+2025-05-22,entertainment,Streaming services,35.0,USD,40.0,-
+2025-05-27,dining,Restaurants,158.0,USD,150.0,-
+2025-06-03,housing,Rent,1200.0,USD,1200.0,-
+2025-06-05,utilities,Electricity & internet,148.0,USD,130.0,-
+2025-06-05,debt_service,"Student loan payment (principal+interest, reconstructed)",379.75,USD,420.0,-
+2025-06-10,groceries,Weekly grocery run,295.0,USD,300.0,-
+2025-06-14,transport,Fuel & parking,108.0,USD,100.0,-
+2025-06-18,health,Gym membership,45.0,USD,50.0,-
+2025-06-22,entertainment,Streaming services,52.0,USD,40.0,-
+2025-06-27,dining,Restaurants,225.0,USD,150.0,-
+2025-07-03,housing,Rent,1200.0,USD,1200.0,-
+2025-07-05,debt_service,"Student loan payment (principal+interest, reconstructed)",378.38,USD,420.0,-
+2025-07-05,utilities,Electricity & internet,153.0,USD,130.0,-
+2025-07-10,groceries,Weekly grocery run,302.0,USD,300.0,-
+2025-07-14,transport,Fuel & parking,98.0,USD,100.0,-
+2025-07-18,health,Gym membership,45.0,USD,50.0,-
+2025-07-22,entertainment,Streaming services,58.0,USD,40.0,-
+2025-07-27,dining,Restaurants,188.0,USD,150.0,-
+2025-08-03,housing,Rent,1200.0,USD,1200.0,-
+2025-08-05,debt_service,"Student loan payment (principal+interest, reconstructed)",377.0,USD,420.0,-
+2025-08-05,utilities,Electricity & internet,140.0,USD,130.0,-
+2025-08-10,groceries,Weekly grocery run,318.0,USD,300.0,-
+2025-08-14,transport,Fuel & parking,103.0,USD,100.0,-
+2025-08-18,health,Gym membership,45.0,USD,50.0,-
+2025-08-22,entertainment,Streaming services,48.0,USD,40.0,-
+2025-08-27,dining,Restaurants,162.0,USD,150.0,-
+2025-09-03,housing,Rent,1200.0,USD,1200.0,-
+2025-09-05,debt_service,"Student loan payment (principal+interest, reconstructed)",375.62,USD,420.0,-
+2025-09-05,utilities,Electricity & internet,118.0,USD,130.0,-
+2025-09-10,groceries,Weekly grocery run,275.0,USD,300.0,-
+2025-09-14,transport,Fuel & parking,95.0,USD,100.0,-
+2025-09-18,health,Gym membership,45.0,USD,50.0,-
+2025-09-22,entertainment,Streaming services,35.0,USD,40.0,-
+2025-09-27,dining,Restaurants,142.0,USD,150.0,-
+2025-10-03,housing,Rent,1200.0,USD,1200.0,-
+2025-10-05,utilities,Electricity & internet,112.0,USD,130.0,-
+2025-10-05,debt_service,"Student loan payment (principal+interest, reconstructed)",374.25,USD,420.0,-
+2025-10-10,groceries,Weekly grocery run,272.0,USD,300.0,-
+2025-10-14,transport,Fuel & parking,99.0,USD,100.0,-
+2025-10-18,health,Gym membership,45.0,USD,50.0,-
+2025-10-22,entertainment,Streaming services,35.0,USD,40.0,-
+2025-10-27,dining,Restaurants,128.0,USD,150.0,-
+2025-11-03,housing,Rent,1200.0,USD,1200.0,-
+2025-11-05,debt_service,"Student loan payment (principal+interest, reconstructed)",372.88,USD,420.0,-
+2025-11-05,utilities,Electricity & internet,128.0,USD,130.0,-
+2025-11-10,groceries,Weekly grocery run,292.0,USD,300.0,-
+2025-11-14,transport,Fuel & parking,85.0,USD,100.0,-
+2025-11-18,health,Gym membership,45.0,USD,50.0,-
+2025-11-22,entertainment,Streaming services,42.0,USD,40.0,-
+2025-11-27,dining,Restaurants,178.0,USD,150.0,-
+2025-12-03,housing,Rent,1200.0,USD,1200.0,-
+2025-12-05,debt_service,"Student loan payment (principal+interest, reconstructed)",371.5,USD,420.0,-
+2025-12-05,utilities,Electricity & internet,122.0,USD,130.0,-
+2025-12-10,groceries,Weekly grocery run,335.0,USD,300.0,-
+2025-12-14,transport,Fuel & parking,90.0,USD,100.0,-
+2025-12-18,health,Gym membership,45.0,USD,50.0,-
+2025-12-22,entertainment,Streaming services,65.0,USD,40.0,-
+2025-12-27,dining,Restaurants,265.0,USD,150.0,-
+2026-01-03,housing,Rent,1200.0,USD,1200.0,-
+2026-01-05,utilities,Electricity & internet,120.0,USD,130.0,-
+2026-01-05,debt_service,"Student loan payment (principal+interest, reconstructed)",370.12,USD,420.0,-
+2026-01-10,groceries,Weekly grocery run,280.0,USD,300.0,-
+2026-01-15,transport,Fuel & parking,95.0,USD,100.0,-
+2026-01-18,health,Gym membership,45.0,USD,50.0,-
+2026-01-22,entertainment,Streaming services,35.0,USD,40.0,-
+2026-01-25,dining,Restaurants,180.0,USD,150.0,-
+2026-02-03,housing,Rent,1200.0,USD,1200.0,-
+2026-02-05,debt_service,"Student loan payment (principal+interest, reconstructed)",368.75,USD,420.0,-
+2026-02-05,utilities,Electricity & internet,135.0,USD,130.0,-
+2026-02-10,groceries,Weekly grocery run,310.0,USD,300.0,-
+2026-02-14,transport,Fuel & parking,88.0,USD,100.0,-
+2026-02-18,health,Gym membership,45.0,USD,50.0,-
+2026-02-20,entertainment,Streaming services,35.0,USD,40.0,-
+2026-02-26,dining,Restaurants,145.0,USD,150.0,-
+2026-03-03,housing,Rent,1200.0,USD,1200.0,-
+2026-03-05,debt_service,"Student loan payment (principal+interest, reconstructed)",367.38,USD,420.0,-
+2026-03-05,utilities,Electricity & internet,115.0,USD,130.0,-
+2026-03-10,groceries,Weekly grocery run,295.0,USD,300.0,-
+2026-03-15,transport,Fuel & parking,102.0,USD,100.0,-
+2026-03-18,health,Gym membership,45.0,USD,50.0,-
+2026-03-22,entertainment,Streaming services,35.0,USD,40.0,-
+2026-03-28,dining,Restaurants,210.0,USD,150.0,-
+2026-04-03,housing,Rent,1200.0,USD,1200.0,-
+2026-04-05,debt_service,"Student loan payment (principal+interest, reconstructed)",366.0,USD,420.0,-
+2026-04-05,utilities,Electricity & internet,125.0,USD,130.0,-
+2026-04-10,groceries,Weekly grocery run,275.0,USD,300.0,-
+2026-04-14,transport,Fuel & parking,92.0,USD,100.0,-
+2026-04-18,health,Gym membership,45.0,USD,50.0,-
+2026-04-22,entertainment,Streaming services,35.0,USD,40.0,-
+2026-04-27,dining,Restaurants,165.0,USD,150.0,-
+2026-05-03,housing,Rent,1200.0,USD,1200.0,-
+2026-05-05,debt_service,"Student loan payment (principal+interest, reconstructed)",364.62,USD,420.0,-
+2026-05-05,utilities,Electricity & internet,118.0,USD,130.0,-
+2026-05-10,groceries,Weekly grocery run,290.0,USD,300.0,-
+2026-05-13,transport,Fuel & parking,97.0,USD,100.0,-
+2026-05-15,health,Gym membership,45.0,USD,50.0,-
